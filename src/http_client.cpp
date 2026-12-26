@@ -16,6 +16,7 @@ static constexpr socket_t kInvalidSocket = INVALID_SOCKET;
 #else
 #include <netdb.h>
 #include <sys/socket.h>
+#include <sys/time.h>
 #include <unistd.h>
 using socket_t = int;
 static constexpr socket_t kInvalidSocket = -1;

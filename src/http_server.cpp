@@ -19,6 +19,8 @@ static constexpr socket_t kInvalidSocket = INVALID_SOCKET;
 #define CLOSE_SOCKET closesocket
 #else
 #include <netdb.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
 #include <sys/socket.h>
 #include <sys/time.h>
 #include <unistd.h>

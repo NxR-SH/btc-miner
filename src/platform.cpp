@@ -14,6 +14,7 @@
 #include <errno.h>
 #include <sched.h>
 #include <string.h>
+#include <cstring>
 #include <unistd.h>
 #endif
 
