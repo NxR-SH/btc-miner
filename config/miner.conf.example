@@ -1,0 +1,44 @@
+# btcminer example configuration — copy to miner.conf and edit.
+# Usage: btcminer --config miner.conf
+
+# --- Stratum pool -------------------------------------------------------------
+pool_host = stratum.example.org
+pool_port = 3333
+pool_user = your_btc_wallet_or_pool_account
+pool_pass = x
+# TLS transport (stratum+ssl:// URL prefix or --tls on the CLI)
+pool_tls = false
+# Verify the pool certificate chain (false for self-signed pools)
+pool_tls_verify = true
+# BIP320 version rolling negotiated via mining.configure
+version_rolling = true
+# Share round-trip watchdog: an unanswered mining.submit older than this
+# is dropped and the reconnection logic takes over
+submit_timeout_ms = 10000
+
+# --- Mining -------------------------------------------------------------------
+# Number of CPU worker threads. Use "auto" to size the pool from the machine:
+# every logical core minus one kept for the network thread and one more for
+# the GPU worker (CPU and GPU mine concurrently). 0 = auto as well.
+threads = auto
+
+# Mine on GPU and CPU at the same time (false = CPU only)
+use_gpu = true
+
+# Nonces per OpenCL kernel launch (power of two, >= 1024)
+gpu_batch = 1048576
+
+# --- Dashboard ----------------------------------------------------------------
+# Host the web dashboard on this port (0 = disabled). CLI: --dashboard [PORT]
+dashboard_port = 0
+# Push telemetry to a remote dashboard instead (CLI: --report-to URL).
+# Empty = do not report anywhere.
+report_to =
+# Machine name shown in the dashboard (empty = hostname)
+machine_id =
+# TDP in watts used to estimate CPU power (usage x TDP). CLI: --cpu-tdp
+cpu_tdp_w = 65
+
+# --- Logging ------------------------------------------------------------------
+# debug | info | warn | error
+log_level = info
